@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Velocity X | Premium Sports Car</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      overflow-x:hidden;
+      background:#040816;
+      color:white;
+    }
+
+    .main-bg{
+      background:
+      radial-gradient(circle at top left, rgba(0,255,255,0.12), transparent 20%),
+      radial-gradient(circle at bottom right, rgba(255,0,140,0.12), transparent 20%),
+      linear-gradient(to bottom,#030712,#081124,#030712);
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .text-glow{
+      text-shadow:
+      0 0 15px rgba(0,255,255,.7),
+      0 0 30px rgba(255,0,140,.4);
+    }
+
+    /* ---------------- HERO LAMP ONLY ---------------- */
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .lamp-wrapper{
+      position:absolute;
+      top:0;
+      right:120px;
+      width:220px;
+      height:100%;
+      pointer-events:none;
+      z-index:20;
+    }
+
+    .wire{
+      position:absolute;
+      top:0;
+      left:50%;
+      width:2px;
+      height:140px;
+      background:linear-gradient(to bottom,#888,#222);
+    }
+
+    .lamp{
+      position:absolute;
+      top:120px;
+      left:50%;
+      transform:translateX(-50%);
+      width:130px;
+      height:70px;
+      background:linear-gradient(to bottom,#1e293b,#0f172a);
+      border-radius:100px 100px 30px 30px;
+      box-shadow:
+      0 0 20px rgba(255,255,255,.1),
+      inset 0 -10px 20px rgba(255,255,255,.08);
+    }
+
+    .lamp::before{
+      content:'';
+      position:absolute;
+      bottom:-12px;
+      left:50%;
+      transform:translateX(-50%);
+      width:26px;
+      height:26px;
+      background:#fff7c2;
+      border-radius:50%;
+      box-shadow:
+      0 0 20px #fff7c2,
+      0 0 60px #ffe56b,
+      0 0 120px rgba(255,223,100,.8);
+    }
+
+    .light{
+      position:absolute;
+      top:175px;
+      left:50%;
+      transform:translateX(-50%);
+      width:700px;
+      height:1000px;
+      background:linear-gradient(to bottom,
+      rgba(255,245,180,.28),
+      rgba(255,255,255,.02),
+      transparent);
+      clip-path:polygon(45% 0%,55% 0%,100% 100%,0% 100%);
+      filter:blur(25px);
+      opacity:.9;
+    }
+
+    /* ---------------- FIREFLIES ---------------- */
+
+    .firefly{
+      position:absolute;
+      width:5px;
+      height:5px;
+      border-radius:50%;
+      background:#fff6b0;
+      box-shadow:
+      0 0 10px #fff6b0,
+      0 0 25px #ffe866,
+      0 0 45px #ffd84d;
+      animation:float linear infinite;
+      opacity:.7;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) translateX(0);
+        opacity:0;
+      }
+
+      10%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-900px) translateX(80px);
+        opacity:0;
+      }
+    }
+
+    /* ---------------- SPRINKLES ---------------- */
+
+    .sprinkle{
+      position:absolute;
+      width:2px;
+      height:80px;
+      background:linear-gradient(to bottom,transparent,rgba(255,255,255,.7),transparent);
+      transform:rotate(20deg);
+      animation:sparkle 5s linear infinite;
+      opacity:.4;
+    }
+
+    @keyframes sparkle{
+      0%{
+        transform:translateY(0) rotate(20deg);
+        opacity:0;
+      }
+
+      50%{
+        opacity:.7;
+      }
+
+      100%{
+        transform:translateY(-400px) rotate(20deg);
+        opacity:0;
+      }
+    }
+
+    /* ---------------- FRINGES ---------------- */
+
+    .fringe-left,
+    .fringe-right{
+      position:fixed;
+      top:0;
+      width:80px;
+      height:100vh;
+      z-index:5;
+      pointer-events:none;
+      opacity:.25;
+    }
+
+    .fringe-left{
+      left:0;
+      background:
+      repeating-linear-gradient(
+      to bottom,
+      rgba(0,255,255,.5) 0px,
+      transparent 12px,
+      transparent 24px
+      );
+    }
+
+    .fringe-right{
+      right:0;
+      background:
+      repeating-linear-gradient(
+      to bottom,
+      rgba(255,0,140,.5) 0px,
+      transparent 12px,
+      transparent 24px
+      );
+    }
+
+    .card-hover{
+      transition:.5s;
+    }
+
+    .card-hover:hover{
+      transform:translateY(-12px) scale(1.03);
+      box-shadow:
+      0 0 30px rgba(0,255,255,.15),
+      0 0 60px rgba(255,0,140,.08);
+    }
+
+    .car-image{
+      transition:0.6s;
+    }
+
+    .car-image:hover{
+      transform:scale(1.04);
+      filter:drop-shadow(0 0 40px rgba(0,255,255,.35));
+    }
+
+  </style>
+</head>
+
+<body class="main-bg">
+
+  <!-- FRINGES -->
+  <div class="fringe-left"></div>
+  <div class="fringe-right"></div>
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 w-full z-50 px-6 py-5">
+    <div class="glass max-w-7xl mx-auto rounded-full px-8 py-4 flex justify-between items-center">
+
+      <h1 class="text-2xl font-bold tracking-widest text-glow">
+        VELOCITY X
+      </h1>
+
+      <div class="hidden md:flex gap-10 text-gray-300">
+        <a href="#">Home</a>
+        <a href="#">Models</a>
+        <a href="#">Technology</a>
+        <a href="#">Gallery</a>
+        <a href="#">Contact</a>
+      </div>
+
+      <button class="bg-cyan-400 text-black px-6 py-3 rounded-full font-semibold hover:scale-105 transition">
+        Explore
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero min-h-screen flex items-center px-8 pt-32">
+
+    <!-- LAMP ONLY IN HERO -->
+    <div class="lamp-wrapper">
+      <div class="wire"></div>
+      <div class="lamp"></div>
+      <div class="light"></div>
+    </div>
+
+    <!-- FIRELIES -->
+    <div class="firefly top-[90%] left-[8%]" style="animation-duration:12s;"></div>
+    <div class="firefly top-[95%] left-[20%]" style="animation-duration:14s;"></div>
+    <div class="firefly top-[92%] left-[34%]" style="animation-duration:16s;"></div>
+    <div class="firefly top-[96%] left-[52%]" style="animation-duration:11s;"></div>
+    <div class="firefly top-[90%] left-[72%]" style="animation-duration:15s;"></div>
+    <div class="firefly top-[94%] left-[88%]" style="animation-duration:13s;"></div>
+
+    <!-- SPRINKLES -->
+    <div class="sprinkle top-[70%] left-[12%]"></div>
+    <div class="sprinkle top-[80%] left-[38%]"></div>
+    <div class="sprinkle top-[90%] left-[65%]"></div>
+    <div class="sprinkle top-[75%] left-[82%]"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
+
+      <div>
+
+        <p class="uppercase tracking-[8px] text-cyan-300 mb-5">
+          Future Hyper Car
+        </p>
+
+        <h1 class="text-6xl md:text-8xl font-extrabold leading-tight mb-8">
+          The <span class="text-cyan-400 text-glow">Ultimate</span><br/>
+          Night Machine
+        </h1>
+
+        <p class="text-gray-400 text-lg max-w-xl leading-relaxed mb-10">
+          A premium sports car crafted with futuristic engineering,
+          neon luxury aesthetics and unstoppable performance.
+        </p>
+
+        <div class="flex gap-5 flex-wrap">
+          <button class="bg-cyan-400 text-black px-8 py-4 rounded-full font-semibold">
+            Buy Now
+          </button>
+
+          <button class="border border-pink-500 px-8 py-4 rounded-full hover:bg-pink-500 transition">
+            Watch Cinematic
+          </button>
+        </div>
+
+      </div>
+
+      <div class="relative flex justify-center">
+
+        <div class="absolute w-[500px] h-[500px] bg-cyan-500/20 blur-[120px] rounded-full"></div>
+
+        <img
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1400&auto=format&fit=crop"
+          class="car-image relative z-10 rounded-[40px] shadow-2xl"
+        />
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PERFORMANCE -->
+  <section class="py-32 px-8">
+
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-20">
+        <h2 class="text-6xl font-bold text-glow mb-6">
+          Performance Beast
+        </h2>
+
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          Experience a machine engineered for extreme acceleration and precision.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <div class="glass p-10 rounded-[30px] card-hover">
+          <div class="text-5xl mb-6">⚡</div>
+          <h3 class="text-3xl font-semibold mb-4">950 HP</h3>
+          <p class="text-gray-400">
+            Twin turbo hybrid engine with mind-blowing acceleration.
+          </p>
+        </div>
+
+        <div class="glass p-10 rounded-[30px] card-hover">
+          <div class="text-5xl mb-6">🔥</div>
+          <h3 class="text-3xl font-semibold mb-4">340 KM/H</h3>
+          <p class="text-gray-400">
+            Built for speed lovers who crave adrenaline.
+          </p>
+        </div>
+
+        <div class="glass p-10 rounded-[30px] card-hover">
+          <div class="text-5xl mb-6">🌌</div>
+          <h3 class="text-3xl font-semibold mb-4">AI HUD</h3>
+          <p class="text-gray-400">
+            Smart holographic dashboard with immersive control system.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="py-32 px-8">
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+
+      <img
+        src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1400&auto=format&fit=crop"
+        class="rounded-[40px] shadow-2xl car-image"
+      />
+
+      <div>
+
+        <h2 class="text-6xl font-bold mb-8 text-glow">
+          Futuristic Interior
+        </h2>
+
+        <p class="text-gray-400 text-lg leading-relaxed mb-10">
+          Luxury ambient lighting, AI-assisted driving and premium leather
+          interiors designed for the future generation.
+        </p>
+
+        <div class="space-y-6">
+
+          <div class="glass p-6 rounded-3xl">
+            Ambient Neon Lighting
+          </div>
+
+          <div class="glass p-6 rounded-3xl">
+            AI Assisted Driving Experience
+          </div>
+
+          <div class="glass p-6 rounded-3xl">
+            Carbon Fiber Premium Body
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-16 text-center border-t border-white/10 text-gray-500">
+    © 2026 Velocity X — Premium Sports Car Experience
+  </footer>
+
+</body>
+</html>
